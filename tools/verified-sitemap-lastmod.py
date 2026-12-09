@@ -30,7 +30,9 @@ def main():
             assert lastmod==EXPECTED[loc],f"Unsupported lastmod for {loc}"
             assert date.fromisoformat(lastmod)<=date.today(),f"Future-dated sitemap change: {loc}"
         seen[loc]=lastmod
-    assert len(seen)==103,f"Unexpected sitemap URL count: {len(seen)}"
+    assert len(seen)==104,f"Unexpected sitemap URL count: {len(seen)}"
+    assert "https://beemarketingagency.work/meta-ads-agency.html" in seen, "Missing international Meta Ads service page"
+    assert (ROOT/"meta-ads-agency.html").is_file(), "Missing international Meta Ads page source"
     for url,stamp in EXPECTED.items():
         assert seen.get(url)==stamp, f"Missing verified lastmod: {url}"
         path=urlsplit(url).path.lstrip("/")
