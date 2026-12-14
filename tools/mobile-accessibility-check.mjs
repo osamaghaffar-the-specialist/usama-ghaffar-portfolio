@@ -6,6 +6,8 @@ try{
  page.on('pageerror',e=>errors.push(String(e)));
  const response=await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded',timeout:45000});
  if(response?.status()!==200)throw Error('Homepage HTTP status '+response?.status());
+ if(await page.locator('main#main').count()!==1)throw Error('Homepage needs one main landmark');
+ if(await page.locator('a.skip-to-main[href="#main"]').count()!==1)throw Error('Keyboard skip link missing');
  const menu=page.locator('#mobileMenu'),toggle=page.locator('#menuToggle');
  if(await menu.getAttribute('aria-hidden')!=='true'||!await menu.evaluate(n=>n.inert))throw Error('Closed menu must be aria-hidden and inert');
  await toggle.click();
@@ -20,5 +22,5 @@ try{
  });
  if(!accessible)throw Error('Inline hero link labels must equal visible text');
  if(errors.length)throw Error('Browser errors: '+errors.join('; '));
- console.log('PASS: mobile menu inert/ARIA state, Escape, inline labels, no browser errors');
+ console.log('PASS: main landmark, keyboard skip, mobile menu inert/ARIA, Escape, labels, no browser errors');
 }finally{await browser.close();}
