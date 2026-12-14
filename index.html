@@ -19,7 +19,8 @@
 <meta content="#FFFFFF" name="theme-color"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/></noscript>
 <link crossorigin="" href="https://cdnjs.cloudflare.com" rel="preconnect"/>
 <link href="//cdnjs.cloudflare.com" rel="dns-prefetch"/>
 <!-- Three.js loads only when interactive visuals are initialized; do not preload this noncritical library. -->
@@ -2663,7 +2664,7 @@ img,svg,canvas{max-width:100%}
 </div>
 </footer>
 <!-- Three.js is preloaded from the head, then executed here after the page markup. -->
-<script crossorigin="anonymous" fetchpriority="high" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script crossorigin="anonymous" fetchpriority="low" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
     const canvas = document.getElementById('beeCanvas');
