@@ -7,6 +7,7 @@ import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
 EXPECTED={
+  "https://beemarketingagency.work/":"2026-12-14",
   "https://beemarketingagency.work/digital-marketing-agency-lahore.html":"2026-11-16",
   "https://beemarketingagency.work/seo-agency-lahore.html":"2026-11-16",
   "https://beemarketingagency.work/google-ads-agency-lahore.html":"2026-11-16",
@@ -35,7 +36,7 @@ def main():
     assert (ROOT/"meta-ads-agency.html").is_file(), "Missing international Meta Ads page source"
     for url,stamp in EXPECTED.items():
         assert seen.get(url)==stamp, f"Missing verified lastmod: {url}"
-        path=urlsplit(url).path.lstrip("/")
+        path=urlsplit(url).path.lstrip("/") or "index.html"
         assert (ROOT/path).is_file(),f"Missing corresponding source page: {url}"
     print(f"PASS {len(seen)} canonical sitemap URLs; {len(EXPECTED)} verified Git-based content modification dates")
 if __name__=="__main__":
