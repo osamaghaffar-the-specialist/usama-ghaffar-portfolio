@@ -2906,11 +2906,18 @@ img,svg,canvas{max-width:100%}
 
     const clock = new THREE.Clock();
     let lastHeroFrame = 0;
+    let heroVisible = true;
+    if ('IntersectionObserver' in window) {
+      const heroVisibility = new IntersectionObserver(entries => {
+        heroVisible = entries.some(entry => entry.isIntersecting);
+      }, {rootMargin: '100px 0px'});
+      heroVisibility.observe(canvas);
+    }
     function animate(now){
       requestAnimationFrame(animate);
-      // Limit expensive WebGL draws; page visuals and timing remain unchanged.
+      // Avoid offscreen rendering; 24fps is sufficient on lower-powered mobile devices.
       now = now || performance.now();
-      if (document.hidden || now - lastHeroFrame < 33) return;
+      if (document.hidden || !heroVisible || now - lastHeroFrame < (mobileHero ? 42 : 33)) return;
       lastHeroFrame = now;
       const el = clock.getElapsedTime();
       const t = el % SEQ;
@@ -2985,7 +2992,8 @@ img,svg,canvas{max-width:100%}
 
     // Paint the first 3D frame as soon as the scene is ready.
     renderer.render(scene, camera);
-    animate();
+    // Respect reduced motion by keeping the initial scene static.
+    if (!prefersReduced) animate();
   })();
 </script>
 <script>
