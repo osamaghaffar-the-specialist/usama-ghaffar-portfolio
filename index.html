@@ -106,6 +106,9 @@
     --slate-dim:#8B93A7;    /* tertiary text — mid grey */
   }
   *{margin:0;padding:0;box-sizing:border-box;}
+  .skip-to-main{position:fixed;left:12px;top:-100px;z-index:9999;background:#0B0E14;color:#fff;padding:10px 15px;border-radius:8px;font-weight:600;}
+  .skip-to-main:focus{top:12px;}
+
   html{scroll-behavior:smooth;}
   body{
     background:var(--ink);
@@ -1818,6 +1821,7 @@ img,svg,canvas{max-width:100%}
 </script>
 </head>
 <body>
+<a class="skip-to-main" href="#main">Skip to content</a>
 <header id="siteHeader">
 <div class="header-inner">
 <div class="header-bg"></div>
@@ -1848,6 +1852,7 @@ img,svg,canvas{max-width:100%}
 <a class="mobile-menu-item" href="contact.html">Contact</a>
 <a class="mobile-menu-cta" href="contact.html#project-brief">Free Growth Audit →</a>
 </nav>
+<main id="main">
 <!-- ===================== HERO ===================== -->
 <section class="hero">
 <div class="hero-grid">
@@ -2610,6 +2615,7 @@ img,svg,canvas{max-width:100%}
   </div>
 </section>
 
+</main>
 <footer>
 <div class="wrap">
 <div class="footer-top">
