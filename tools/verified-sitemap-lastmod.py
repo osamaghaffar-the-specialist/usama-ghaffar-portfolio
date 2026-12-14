@@ -8,6 +8,8 @@ import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 EXPECTED={
   "https://beemarketingagency.work/":"2026-12-14",
+  "https://beemarketingagency.work/privacy.html":"2026-12-14",
+  "https://beemarketingagency.work/terms.html":"2026-12-14",
   "https://beemarketingagency.work/digital-marketing-agency-lahore.html":"2026-11-16",
   "https://beemarketingagency.work/seo-agency-lahore.html":"2026-11-16",
   "https://beemarketingagency.work/google-ads-agency-lahore.html":"2026-11-16",
@@ -31,7 +33,7 @@ def main():
             assert lastmod==EXPECTED[loc],f"Unsupported lastmod for {loc}"
             assert date.fromisoformat(lastmod)<=date.today(),f"Future-dated sitemap change: {loc}"
         seen[loc]=lastmod
-    assert len(seen)==104,f"Unexpected sitemap URL count: {len(seen)}"
+    assert len(seen)==106,f"Unexpected sitemap URL count: {len(seen)}"
     assert "https://beemarketingagency.work/meta-ads-agency.html" in seen, "Missing international Meta Ads service page"
     assert (ROOT/"meta-ads-agency.html").is_file(), "Missing international Meta Ads page source"
     for url,stamp in EXPECTED.items():
