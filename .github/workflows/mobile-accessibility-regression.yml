@@ -5,6 +5,12 @@ on:
       - index.html
       - tools/mobile-accessibility-check.mjs
       - .github/workflows/mobile-accessibility-regression.yml
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - tools/mobile-accessibility-check.mjs
+      - .github/workflows/mobile-accessibility-regression.yml
 permissions:
   contents: read
 jobs:
