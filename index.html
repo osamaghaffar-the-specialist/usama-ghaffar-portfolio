@@ -2673,6 +2673,7 @@ img,svg,canvas{max-width:100%}
 <script crossorigin="anonymous" fetchpriority="low" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
+  const initializeHeroScene = () => {
     const canvas = document.getElementById('beeCanvas');
     if(!canvas || !window.THREE) return;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2985,7 +2986,15 @@ img,svg,canvas{max-width:100%}
     // Paint the first 3D frame as soon as the scene is ready.
     renderer.render(scene, camera);
     animate();
-  })();
+  };
+  // The critical headline and CTA can paint before mobile WebGL is built.
+  // Keep desktop visuals immediate and preserve the mobile 3D scene after idle.
+  if(window.innerWidth < 820 && 'requestIdleCallback' in window){
+    window.requestIdleCallback(initializeHeroScene, {timeout: 1800});
+  }else{
+    initializeHeroScene();
+  }
+})();
 </script>
 <script>
   const header = document.getElementById('siteHeader');
